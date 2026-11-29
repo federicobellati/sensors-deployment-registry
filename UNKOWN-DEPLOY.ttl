@@ -1,0 +1,51 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix sosa: <http://www.w3.org/ns/sosa/>.
+@prefix schema: <https://schema.org/>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix prov: <http://www.w3.org/ns/prov#>.
+@prefix dcat: <http://www.w3.org/ns/dcat#>.
+@prefix adms: <http://www.w3.org/ns/adms#>.
+@prefix skos: <http://www.w3.org/2004/02/skos/core#>.
+@prefix sapthing: <https://w3id.org/cnr-ismar/sap/thing/1.0.0/>.
+@prefix sensdepreg: <https://w3id.org/cnr-ismar/sensors-deployment-registry/>.
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/>.
+@prefix orgreg: <https://w3id.org/cnr-ismar/organizations-registry/>.
+@prefix facreg: <https://w3id.org/cnr-ismar/facilities-registry/>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix owl: <http://www.w3.org/2002/07/owl#>.
+
+sensdepreg:UNKOWN-DEPLOY a sosa:Deployment, prov:Entity, sosa:System;
+    dcterms:title "UNKNOWN-DEP"@en;
+    dcterms:identifier "7a4f5768-2b18-43ff-9bdd-520b067c14c3";
+    dcterms:description "This is a virtual deployment when you do not have one"@en;
+    schema:serialNumber "SN12345";
+    schema:model sensmodreg:UNKNOWN-MODEL;
+    schema:owner orgreg:CNR-ISMAR;
+    sosa:isHostedBy facreg:abate;
+    adms:identifier [
+  a adms:Identifier;
+  skos:notation "UNK-DEP-01"
+];
+    sosa:hasSubSystem sensdepreg:UNKN-OBSPROP-01.
+sensdepreg:UNKOWN-DEPLOY.ttl dcterms:license <https://creativecommons.org/licenses/by/4.0/>;
+    dcterms:creator <https://orcid.org/0009-0000-9657-919X>;
+    dcat:contactPoint [
+  a vcard:Individual;
+  vcard:fn "Federico Bellati";
+  vcard:hasEmail <mailto:federico.bellati@cnr.it>
+];
+    dcterms:publisher [
+  a prov:Agent, prov:Organization, foaf:Organization;
+  foaf:name "Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche";
+  owl:sameAs <https://ror.org/02hdf6119>
+];
+    dcterms:rights "The licence (dcterms:license) applies to this metadata record only; "@en;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC>;
+    dcterms:conformsTo <https://w3id.org/cnr-ismar/sap/thing/1.0.0/>;
+    dcat:version "1.0.0";
+    dcterms:created "2026-11-29T17:21:42.319Z"^^xsd:dateTime;
+    dcterms:modified "2026-11-29T17:24:57.215Z"^^xsd:dateTime.
+sensdepreg:UNKN-OBSPROP-01 a sosa:Sensor;
+    schema:model sensmodreg:UNKNOWN-MODEL-UNKNOWN-OBSPROP.
